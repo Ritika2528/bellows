@@ -1038,6 +1038,15 @@ class MyceliumBellowsGame {
     ctx.save();
     ctx.translate(midX, midY);
 
+    if (bothHot) {
+      const wave = (this.elapsed * 0.9) % 1;
+      ctx.strokeStyle = `rgba(251, 191, 36, ${(1 - wave) * 0.55})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 38 + wave * 18, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
     ctx.fillStyle = "#0e1722";
     ctx.beginPath();
     ctx.arc(0, 0, 38, 0, Math.PI * 2);
