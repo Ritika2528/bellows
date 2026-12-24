@@ -1490,6 +1490,18 @@ class MyceliumBellowsGame {
         ctx.setLineDash([]);
       }
 
+      // High-pressure aura when nearing max compression
+      if (b.compressing && b.charge >= 0.75) {
+        const auraR = b.radius + 18 + Math.sin(this.elapsed * 16) * 3;
+        const aura = ctx.createRadialGradient(0, 0, b.radius * 0.5, 0, 0, auraR);
+        aura.addColorStop(0, "rgba(253, 224, 71, 0.35)");
+        aura.addColorStop(1, "rgba(56, 242, 230, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, auraR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       // Compression charge arc
       if (b.compressing || b.cooldown > 0) {
         ctx.strokeStyle = b.compressing ? "#38f2e6" : "rgba(148, 163, 184, 0.35)";
