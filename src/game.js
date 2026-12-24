@@ -1635,6 +1635,14 @@ class MyceliumBellowsGame {
       48
     );
 
+    // Stage Elapsed Timer
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 11px 'Segoe UI', sans-serif";
+    ctx.fillText("TIME", 282, 24);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "800 15px 'Segoe UI', sans-serif";
+    ctx.fillText(`${this.stageTime.toFixed(1)}s`, 282, 47);
+
     // Center-Left: Spore Integrity Seals
     const sealStartX = 365;
     ctx.fillStyle = "#cbd5e1";
@@ -1848,10 +1856,12 @@ class MyceliumBellowsGame {
       ctx.font = "900 34px 'Segoe UI', sans-serif";
       ctx.fillText("TUTORIAL GROVE STABILIZED", WIDTH / 2, cy + 102);
 
+      const best1 = this.bestTimes[this.level.id];
+      const bestLabel = best1 != null ? `${best1.toFixed(1)}s` : `${this.stageTime.toFixed(1)}s`;
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "500 15px 'Segoe UI', sans-serif";
       ctx.fillText(
-        `Air Pulses Fired: ${this.pulsesFired}   •   Delivered to Hearths: ${this.pulsesDelivered}`,
+        `Time: ${this.stageTime.toFixed(1)}s   •   Best: ${bestLabel}   •   Pulses: ${this.pulsesFired} (Par ${this.level.parPulses})`,
         WIDTH / 2,
         cy + 162
       );
@@ -1886,17 +1896,19 @@ class MyceliumBellowsGame {
       ctx.font = "900 34px 'Segoe UI', sans-serif";
       ctx.fillText("FORGE GROVES SUSTAINED!", WIDTH / 2, cy + 104);
 
+      const best2 = this.bestTimes[this.level.id];
+      const bestLabel2 = best2 != null ? `${best2.toFixed(1)}s` : `${this.stageTime.toFixed(1)}s`;
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "500 15px 'Segoe UI', sans-serif";
       ctx.fillText(
         "You mastered the hyphae-network bellows across both subterranean stages.",
         WIDTH / 2,
-        cy + 162
+        cy + 158
       );
       ctx.fillText(
-        `Stage 2 Pulses Fired: ${this.pulsesFired}   •   Hearths Fed: ${this.pulsesDelivered}`,
+        `Stage 2 Time: ${this.stageTime.toFixed(1)}s (Best: ${bestLabel2})   •   Pulses: ${this.pulsesFired} (Par ${this.level.parPulses})`,
         WIDTH / 2,
-        cy + 196
+        cy + 194
       );
 
       this._drawButton(
