@@ -1415,6 +1415,26 @@ class MyceliumBellowsGame {
       ctx.save();
       ctx.translate(h.x, h.y);
 
+      // Subtle bioluminescent root tendrils anchoring the hearth
+      ctx.strokeStyle = isSafe
+        ? "rgba(251, 191, 36, 0.28)"
+        : "rgba(94, 234, 212, 0.18)";
+      ctx.lineWidth = 2;
+      for (let t = 0; t < 6; t++) {
+        const ang = (t * Math.PI) / 3 + 0.35;
+        const rStart = h.radius - 2;
+        const rEnd = h.radius + 16 + (t % 2) * 5;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * rStart, Math.sin(ang) * rStart);
+        ctx.quadraticCurveTo(
+          Math.cos(ang + 0.2) * (rStart + 9),
+          Math.sin(ang + 0.2) * (rStart + 9),
+          Math.cos(ang) * rEnd,
+          Math.sin(ang) * rEnd
+        );
+        ctx.stroke();
+      }
+
       // Ambient fire glow
       const glowR = h.radius + 26 + ratio * 18;
       const glow = ctx.createRadialGradient(0, 0, 8, 0, 0, glowR);
