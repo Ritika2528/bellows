@@ -1646,11 +1646,11 @@ class MyceliumBellowsGame {
       ctx.fillText("TUTORIAL GROVE — NO BARRIER CYCLES YET", WIDTH / 2, 38);
     }
 
-    // Right HUD buttons: Stage Switch, Mute, Restart
+    // Right HUD buttons: Stage Switch, Pause, Mute, Restart
     this._drawButton(
-      850,
+      845,
       17,
-      96,
+      78,
       34,
       "STAGE 1",
       () => this._loadLevel(0, "playing"),
@@ -1658,9 +1658,9 @@ class MyceliumBellowsGame {
       "#5eead4"
     );
     this._drawButton(
-      956,
+      931,
       17,
-      96,
+      78,
       34,
       "STAGE 2",
       () => this._loadLevel(1, "playing"),
@@ -1668,9 +1668,19 @@ class MyceliumBellowsGame {
       "#5eead4"
     );
     this._drawButton(
-      1062,
+      1017,
       17,
-      92,
+      82,
+      34,
+      this.gameState === "paused" ? "RESUME [P]" : "PAUSE [P]",
+      () => this._togglePause(),
+      this.gameState === "paused" ? "#0d9488" : "#1e293b",
+      "#e2e8f0"
+    );
+    this._drawButton(
+      1107,
+      17,
+      72,
       34,
       soundFX.muted ? "SFX: OFF" : "SFX: ON",
       () => soundFX.toggleMute(),
@@ -1678,11 +1688,11 @@ class MyceliumBellowsGame {
       "#cbd5e1"
     );
     this._drawButton(
-      1164,
+      1187,
       17,
-      96,
+      75,
       34,
-      "RESTART [R]",
+      "RESTART",
       () => this._loadLevel(this.levelIndex, "playing"),
       "#334155",
       "#f8fafc"
