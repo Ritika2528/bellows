@@ -170,6 +170,7 @@ class MyceliumBellowsGame {
         kind: "hearth",
         temp: cfg.initialTemp,
         pulseFlash: 0,
+        lowWarnTimer: 0,
       };
       this.nodeMap.set(obj.id, obj);
       return obj;
@@ -792,7 +793,12 @@ class MyceliumBellowsGame {
     let allAboveTarget = true;
     for (const h of this.hearths) {
       h.pulseFlash = Math.max(0, h.pulseFlash - dt * 2.5);
+      h.lowWarnTimer = Math.max(0, h.lowWarnTimer - dt);
       h.temp = Math.max(0, h.temp - this.level.coolingRate * dt);
+      if (h.temp > 0 && h.temp < 25 && h.lowWarnTimer <= 0) {
+        soundFX.playLowHeatWarn();
+        h.lowWarnTimer = 2.4;
+      }
       if (h.temp < this.level.sustainTarget) {
         allAboveTarget = false;
       }
@@ -1413,9 +1419,18 @@ class MyceliumBellowsGame {
       ctx.stroke();
 
       // Hearth Label
-      ctx.fillStyle = isSafe ? "#fde68a" : "#e2e8f0";
+      ctx.fillStyle = isSafe ? "#fde68a" : isDanger ? "#fca5a5" : "#e2e8f0";
       ctx.font = "700 11px 'Segoe UI', sans-serif";
       ctx.fillText(h.label, 0, -h.radius - 14);
+
+      if (isDanger) {
+        const warnAlpha = 0.45 + 0.45 * Math.sin(this.elapsed * 12);
+        ctx.strokeStyle = `rgba(239, 68, 68, ${warnAlpha})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, h.radius + 9, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       ctx.restore();
     }
