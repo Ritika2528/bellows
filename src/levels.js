@@ -45,6 +45,7 @@
     phaseDuration: 3.5,
     sporeCycleDuration: 0,   // static in Level 1
     pulseSpeed: 310,         // px/sec along hyphae conduits
+    parPulses: 6,
     tutorialHint: "1) Click Valves (or A/D + W) to aim away from purple Spore Pods. 2) Hold/Release Bladder (or SPACE) to pump air!",
 
     bladders: [
@@ -163,6 +164,7 @@
     phaseDuration: 2.9,      // Red -> Amber -> Cyan every 2.9s
     sporeCycleDuration: 6.5, // cycling dormant spore dead-ends alternate every 6.5s
     pulseSpeed: 350,
+    parPulses: 10,
     tutorialHint: "Q / E (or Click) compresses Left & Right Bladders. Match active Phase color (RED / AMBER / CYAN) & avoid purple Spore Blooms!",
 
     bladders: [
