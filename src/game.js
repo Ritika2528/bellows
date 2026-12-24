@@ -1365,6 +1365,23 @@ class MyceliumBellowsGame {
         v.x,
         v.y + v.radius + 17
       );
+
+      if (pointsToSpore) {
+        const bx = v.x + v.radius * 0.78;
+        const by = v.y - v.radius * 0.78;
+        ctx.fillStyle = "#c026d3";
+        ctx.strokeStyle = "#fdf4ff";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(bx, by, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 10px 'Segoe UI', sans-serif";
+        ctx.textBaseline = "middle";
+        ctx.fillText("!", bx, by + 0.5);
+      }
       ctx.restore();
     }
   }
