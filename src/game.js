@@ -88,14 +88,40 @@ class MyceliumBellowsGame {
     this.uiButtons = [];
 
     // Stats per run
+    this.stageTime = 0;
     this.pulsesFired = 0;
     this.pulsesDelivered = 0;
+    this.bestTimes = this._loadBestTimes();
 
     this._bindEvents();
     this._loadLevel(0, "title");
 
     this._lastTime = performance.now();
     requestAnimationFrame((t) => this._loop(t));
+  }
+
+  _loadBestTimes() {
+    try {
+      const raw = window.localStorage.getItem("mycelium_bellows_best");
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  _saveBestTime(stageId, seconds) {
+    const prev = this.bestTimes[stageId];
+    if (prev == null || seconds < prev) {
+      this.bestTimes[stageId] = seconds;
+      try {
+        window.localStorage.setItem(
+          "mycelium_bellows_best",
+          JSON.stringify(this.bestTimes)
+        );
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
   }
 
   _createAmbientSpores() {
@@ -145,6 +171,7 @@ class MyceliumBellowsGame {
     this.heldKeys.clear();
     this.selectedValveIdx = 0;
     this.selectedBladderIdx = 0;
+    this.stageTime = 0;
     this.pulsesFired = 0;
     this.pulsesDelivered = 0;
 
@@ -624,6 +651,8 @@ class MyceliumBellowsGame {
 
     if (this.gameState !== "playing") return;
 
+    this.stageTime += dt;
+
     // 1. Update Phase Cycle (Red -> Amber -> Cyan)
     if (this.level.hasPhaseBarriers) {
       this.phaseTimer += dt;
@@ -849,6 +878,7 @@ class MyceliumBellowsGame {
   }
 
   _triggerWin() {
+    this._saveBestTime(this.level.id, this.stageTime);
     soundFX.playVictory();
     for (const h of this.hearths) {
       this._spawnParticles(h.x, h.y, "#fde047", 28, 160);
