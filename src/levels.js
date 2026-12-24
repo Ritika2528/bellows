@@ -1,5 +1,6 @@
 // Level definitions for G1563: Mycelium Bellows
 // Logical canvas coordinates: 1280 x 720
+// Each stage defines bladders, hearths, static/cycling spores, valves, conduits, and phase barriers.
 (function () {
   window.MyceliumApp = window.MyceliumApp || {};
 
