@@ -374,6 +374,13 @@ class MyceliumBellowsGame {
         return;
       }
 
+      if (code === "KeyP" || code === "Escape") {
+        if (this.gameState === "playing" || this.gameState === "paused") {
+          this._togglePause();
+        }
+        return;
+      }
+
       if (code === "KeyR") {
         if (this.gameState === "title") {
           this._loadLevel(0, "playing");
@@ -485,6 +492,18 @@ class MyceliumBellowsGame {
         this.hoveredTarget = b;
         return;
       }
+    }
+  }
+
+  _togglePause() {
+    if (this.gameState === "playing") {
+      this.gameState = "paused";
+      this._handlePointerUp();
+      this.heldKeys.clear();
+      soundFX.playPause(true);
+    } else if (this.gameState === "paused") {
+      this.gameState = "playing";
+      soundFX.playPause(false);
     }
   }
 
@@ -1873,6 +1892,50 @@ class MyceliumBellowsGame {
         () => this._loadLevel(this.levelIndex, "playing"),
         "#dc2626",
         "#ffffff",
+        15
+      );
+    } else if (this.gameState === "paused") {
+      ctx.fillStyle = "#5eead4";
+      ctx.font = "800 14px 'Segoe UI', sans-serif";
+      ctx.fillText(`${this.level.code} • ${this.level.title.toUpperCase()}`, WIDTH / 2, cy + 58);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "900 36px 'Segoe UI', sans-serif";
+      ctx.fillText("GROVE PAUSED", WIDTH / 2, cy + 112);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "500 15px 'Segoe UI', sans-serif";
+      ctx.fillText(
+        "Air flow and thermal cooling are suspended.",
+        WIDTH / 2,
+        cy + 166
+      );
+      ctx.fillText(
+        "Press [P] or [ESC] to resume, or [R] to restart the stage.",
+        WIDTH / 2,
+        cy + 194
+      );
+
+      this._drawButton(
+        WIDTH / 2 - 205,
+        cy + 278,
+        195,
+        46,
+        "RESUME [P]",
+        () => this._togglePause(),
+        "#0d9488",
+        "#ffffff",
+        15
+      );
+      this._drawButton(
+        WIDTH / 2 + 10,
+        cy + 278,
+        195,
+        46,
+        "RESTART [R]",
+        () => this._loadLevel(this.levelIndex, "playing"),
+        "#334155",
+        "#f8fafc",
         15
       );
     }
