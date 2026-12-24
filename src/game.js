@@ -1899,10 +1899,11 @@ class MyceliumBellowsGame {
 
       const best1 = this.bestTimes[this.level.id];
       const bestLabel = best1 != null ? `${best1.toFixed(1)}s` : `${this.stageTime.toFixed(1)}s`;
+      const acc1 = Math.round((this.pulsesDelivered / Math.max(1, this.pulsesFired)) * 100);
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "500 15px 'Segoe UI', sans-serif";
       ctx.fillText(
-        `Time: ${this.stageTime.toFixed(1)}s   •   Best: ${bestLabel}   •   Pulses: ${this.pulsesFired} (Par ${this.level.parPulses})`,
+        `Time: ${this.stageTime.toFixed(1)}s   •   Best: ${bestLabel}   •   Accuracy: ${acc1}% (${this.pulsesFired} fired)`,
         WIDTH / 2,
         cy + 162
       );
@@ -1939,17 +1940,25 @@ class MyceliumBellowsGame {
 
       const best2 = this.bestTimes[this.level.id];
       const bestLabel2 = best2 != null ? `${best2.toFixed(1)}s` : `${this.stageTime.toFixed(1)}s`;
+      const acc2 = Math.round((this.pulsesDelivered / Math.max(1, this.pulsesFired)) * 100);
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "500 15px 'Segoe UI', sans-serif";
       ctx.fillText(
         "You mastered the hyphae-network bellows across both subterranean stages.",
         WIDTH / 2,
-        cy + 158
+        cy + 152
       );
       ctx.fillText(
-        `Stage 2 Time: ${this.stageTime.toFixed(1)}s (Best: ${bestLabel2})   •   Pulses: ${this.pulsesFired} (Par ${this.level.parPulses})`,
+        `Stage 2 Time: ${this.stageTime.toFixed(1)}s (Best: ${bestLabel2})   •   Par ${this.level.parPulses} Pulses`,
         WIDTH / 2,
-        cy + 194
+        cy + 186
+      );
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 13px 'Segoe UI', sans-serif";
+      ctx.fillText(
+        `Accuracy: ${acc2}% (${this.pulsesDelivered}/${this.pulsesFired})   •   Barriers Blocked: ${this.barriersBlocked}   •   Spore Hits: ${this.sporeHits}`,
+        WIDTH / 2,
+        cy + 218
       );
 
       this._drawButton(
