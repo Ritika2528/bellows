@@ -250,59 +250,97 @@ class MyceliumBellowsGame {
     };
   }
 
+  _handlePointerMove(pt) {
+    this.mousePos = pt;
+    this._updateHover();
+  }
+
+  _handlePointerDown(pt) {
+    this.mousePos = pt;
+
+    for (const btn of this.uiButtons) {
+      if (
+        pt.x >= btn.x &&
+        pt.x <= btn.x + btn.w &&
+        pt.y >= btn.y &&
+        pt.y <= btn.y + btn.h
+      ) {
+        btn.onClick();
+        return;
+      }
+    }
+
+    if (this.gameState !== "playing") return;
+
+    for (let i = 0; i < this.valves.length; i++) {
+      const v = this.valves[i];
+      if (dist(pt.x, pt.y, v.x, v.y) <= v.radius + 10) {
+        this.selectedValveIdx = i;
+        this._flipValve(v);
+        return;
+      }
+    }
+
+    for (let i = 0; i < this.bladders.length; i++) {
+      const b = this.bladders[i];
+      if (dist(pt.x, pt.y, b.x, b.y) <= b.radius + 12) {
+        this.selectedBladderIdx = i;
+        this.activeMouseBladder = b;
+        this._beginCompress(b);
+        return;
+      }
+    }
+  }
+
+  _handlePointerUp() {
+    if (this.activeMouseBladder) {
+      this._releaseCompress(this.activeMouseBladder);
+      this.activeMouseBladder = null;
+    }
+  }
+
   _bindEvents() {
     canvas.addEventListener("mousemove", (e) => {
-      this.mousePos = this._canvasCoords(e.clientX, e.clientY);
-      this._updateHover();
+      this._handlePointerMove(this._canvasCoords(e.clientX, e.clientY));
     });
 
     canvas.addEventListener("mousedown", (e) => {
       if (e.button !== 0) return;
-      const pt = this._canvasCoords(e.clientX, e.clientY);
-      this.mousePos = pt;
-
-      // Check UI buttons first
-      for (const btn of this.uiButtons) {
-        if (
-          pt.x >= btn.x &&
-          pt.x <= btn.x + btn.w &&
-          pt.y >= btn.y &&
-          pt.y <= btn.y + btn.h
-        ) {
-          btn.onClick();
-          return;
-        }
-      }
-
-      if (this.gameState !== "playing") return;
-
-      // Check Valves
-      for (let i = 0; i < this.valves.length; i++) {
-        const v = this.valves[i];
-        if (dist(pt.x, pt.y, v.x, v.y) <= v.radius + 10) {
-          this.selectedValveIdx = i;
-          this._flipValve(v);
-          return;
-        }
-      }
-
-      // Check Air Bladders (start compressing)
-      for (let i = 0; i < this.bladders.length; i++) {
-        const b = this.bladders[i];
-        if (dist(pt.x, pt.y, b.x, b.y) <= b.radius + 12) {
-          this.selectedBladderIdx = i;
-          this.activeMouseBladder = b;
-          this._beginCompress(b);
-          return;
-        }
-      }
+      this._handlePointerDown(this._canvasCoords(e.clientX, e.clientY));
     });
 
     window.addEventListener("mouseup", () => {
-      if (this.activeMouseBladder) {
-        this._releaseCompress(this.activeMouseBladder);
-        this.activeMouseBladder = null;
-      }
+      this._handlePointerUp();
+    });
+
+    canvas.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 0) return;
+        e.preventDefault();
+        const t = e.touches[0];
+        this._handlePointerDown(this._canvasCoords(t.clientX, t.clientY));
+      },
+      { passive: false }
+    );
+
+    canvas.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length === 0) return;
+        e.preventDefault();
+        const t = e.touches[0];
+        this._handlePointerMove(this._canvasCoords(t.clientX, t.clientY));
+      },
+      { passive: false }
+    );
+
+    window.addEventListener("touchend", () => {
+      this._handlePointerUp();
+    });
+
+    window.addEventListener("touchcancel", () => {
+      this._handlePointerUp();
     });
 
     window.addEventListener("blur", () => {
