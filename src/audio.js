@@ -188,6 +188,23 @@
       osc.stop(t + 0.37);
     });
   }
+
+  playPause(paused) {
+    const ctx = this._ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(paused ? 360 : 280, now);
+    osc.frequency.exponentialRampToValueAtTime(paused ? 260 : 420, now + 0.09);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.11);
+  }
 }
 
   window.MyceliumApp.soundFX = new SoundFX();
