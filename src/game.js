@@ -85,6 +85,7 @@ class MyceliumBellowsGame {
     this.activeMouseBladder = null;
     this.heldKeys = new Set();
     this.screenShake = 0;
+    this.showHelp = false;
     this.uiButtons = [];
 
     // Stats per run
@@ -401,6 +402,11 @@ class MyceliumBellowsGame {
 
       if (code === "KeyM") {
         soundFX.toggleMute();
+        return;
+      }
+
+      if (code === "KeyH") {
+        this.showHelp = !this.showHelp;
         return;
       }
 
@@ -926,6 +932,8 @@ class MyceliumBellowsGame {
 
     if (this.gameState !== "playing") {
       this._drawOverlay();
+    } else if (this.showHelp) {
+      this._drawHelpOverlay();
     }
 
     ctx.restore();
@@ -1799,10 +1807,43 @@ class MyceliumBellowsGame {
     ctx.font = "600 12px 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(
-      `${this.level.tutorialHint}   |   Valves: [A/D] Select, [W] Flip   |   [R] Instant Restart`,
+      `${this.level.tutorialHint}   |   [H] Help   |   [P] Pause   |   [R] Restart`,
       WIDTH / 2,
       HEIGHT - 12
     );
+  }
+
+  _drawHelpOverlay() {
+    const w = 440;
+    const h = 210;
+    const x = WIDTH - w - 24;
+    const y = 82;
+
+    ctx.save();
+    ctx.fillStyle = "rgba(12, 22, 34, 0.94)";
+    ctx.strokeStyle = "#5eead4";
+    ctx.lineWidth = 2;
+    this._roundRect(x, y, w, h, 12, true, true);
+
+    ctx.fillStyle = "#5eead4";
+    ctx.font = "800 13px 'Segoe UI', sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("QUICK CONTROLS [H to close]", x + 18, y + 28);
+
+    const lines = [
+      "• Click Valve or [A/D] + [W]: Flip airflow direction",
+      "• Hold & Release Bladder or [SPACE]: Pump oxygen pulse",
+      "• Stage 2 Bladders: [Q/1] West, [E/2] East, [TAB] Switch",
+      "• Match active Barrier color (RED / AMBER / CYAN)",
+      "• Avoid purple Dormant Spore pods & blooms (3 max hits)",
+      "• [P / ESC] Pause  •  [M] Mute SFX  •  [R] Instant Restart",
+    ];
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "500 12px 'Segoe UI', sans-serif";
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, x + 18, y + 58 + idx * 24);
+    });
+    ctx.restore();
   }
 
   _drawOverlay() {
