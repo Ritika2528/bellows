@@ -91,6 +91,7 @@ class MyceliumBellowsGame {
     this.stageTime = 0;
     this.pulsesFired = 0;
     this.pulsesDelivered = 0;
+    this.barriersBlocked = 0;
     this.bestTimes = this._loadBestTimes();
 
     this._bindEvents();
@@ -174,6 +175,7 @@ class MyceliumBellowsGame {
     this.stageTime = 0;
     this.pulsesFired = 0;
     this.pulsesDelivered = 0;
+    this.barriersBlocked = 0;
 
     this.nodeMap = new Map();
 
@@ -747,6 +749,7 @@ class MyceliumBellowsGame {
               // Blocked by closed barrier!
               bar.hitFlash = 1;
               p.alive = false;
+              this.barriersBlocked += 1;
               soundFX.playBarrierBlock();
               this._spawnParticles(bar.x, bar.y, PHASE_META[bar.color].color, 14, 120);
               this._spawnFloatingText(
