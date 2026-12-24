@@ -1738,44 +1738,7 @@ class MyceliumBellowsGame {
     }
 
     // Center: Phase Cycle Indicator (for Level 2) or Tutorial Status (Level 1)
-    if (this.level.hasPhaseBarriers) {
-      const activePhase = PHASES[this.phaseIndex];
-      const meta = PHASE_META[activePhase];
-      const rem = Math.max(0, this.level.phaseDuration - this.phaseTimer);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "700 11px 'Segoe UI', sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("BARRIER PHASE CYCLE", WIDTH / 2, 21);
-
-      PHASES.forEach((ph, idx) => {
-        const pm = PHASE_META[ph];
-        const px = WIDTH / 2 - 84 + idx * 84;
-        const py = 44;
-        const active = idx === this.phaseIndex;
-
-        ctx.fillStyle = active ? pm.color : "rgba(30, 41, 59, 0.8)";
-        ctx.strokeStyle = pm.color;
-        ctx.lineWidth = active ? 2 : 1;
-        this._roundRect(px - 36, py - 13, 72, 26, 7, true, true);
-
-        ctx.fillStyle = active ? "#071018" : pm.color;
-        ctx.font = "800 11px 'Segoe UI', sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(
-          active ? `${pm.symbol} ${rem.toFixed(1)}s` : `${pm.symbol} ${pm.name}`,
-          px,
-          py
-        );
-      });
-      ctx.textBaseline = "alphabetic";
-    } else {
-      ctx.fillStyle = "#5eead4";
-      ctx.font = "700 12px 'Segoe UI', sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("TUTORIAL GROVE — NO BARRIER CYCLES YET", WIDTH / 2, 38);
-    }
+    this._drawPhaseCycleHUD();
 
     // Right HUD buttons: Stage Switch, Pause, Mute, Restart
     this._drawButton(
@@ -1840,6 +1803,45 @@ class MyceliumBellowsGame {
       WIDTH / 2,
       HEIGHT - 12
     );
+  }
+
+  _drawPhaseCycleHUD() {
+    if (!this.level.hasPhaseBarriers) {
+      ctx.fillStyle = "#5eead4";
+      ctx.font = "700 12px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("TUTORIAL GROVE — NO BARRIER CYCLES YET", WIDTH / 2, 38);
+      return;
+    }
+
+    const rem = Math.max(0, this.level.phaseDuration - this.phaseTimer);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 11px 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("BARRIER PHASE CYCLE", WIDTH / 2, 21);
+
+    PHASES.forEach((ph, idx) => {
+      const pm = PHASE_META[ph];
+      const px = WIDTH / 2 - 84 + idx * 84;
+      const py = 44;
+      const active = idx === this.phaseIndex;
+
+      ctx.fillStyle = active ? pm.color : "rgba(30, 41, 59, 0.8)";
+      ctx.strokeStyle = pm.color;
+      ctx.lineWidth = active ? 2 : 1;
+      this._roundRect(px - 36, py - 13, 72, 26, 7, true, true);
+
+      ctx.fillStyle = active ? "#071018" : pm.color;
+      ctx.font = "800 11px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(
+        active ? `${pm.symbol} ${rem.toFixed(1)}s` : `${pm.symbol} ${pm.name}`,
+        px,
+        py
+      );
+    });
+    ctx.textBaseline = "alphabetic";
   }
 
   _drawHelpOverlay() {
