@@ -6,6 +6,7 @@ const HEIGHT = 720;
 
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
+const liveStatusEl = document.getElementById("liveStatus");
 
 // Helper math utilities
 function clamp(v, min, max) {
@@ -531,15 +532,21 @@ class MyceliumBellowsGame {
     }
   }
 
+  _announce(message) {
+    if (liveStatusEl) liveStatusEl.textContent = message;
+  }
+
   _togglePause() {
     if (this.gameState === "playing") {
       this.gameState = "paused";
       this._handlePointerUp();
       this.heldKeys.clear();
       soundFX.playPause(true);
+      this._announce("Game paused");
     } else if (this.gameState === "paused") {
       this.gameState = "playing";
       soundFX.playPause(false);
+      this._announce("Game resumed");
     }
   }
 
@@ -889,6 +896,7 @@ class MyceliumBellowsGame {
   _triggerWin() {
     this._saveBestTime(this.level.id, this.stageTime);
     soundFX.playVictory();
+    this._announce(`${this.level.code} complete`);
     for (const h of this.hearths) {
       this._spawnParticles(h.x, h.y, "#fde047", 28, 160);
     }
@@ -903,6 +911,7 @@ class MyceliumBellowsGame {
     this.loseReason = reason;
     this.gameState = "gameover";
     soundFX.playGameOver();
+    this._announce(`${this.level.code} failed: ${reason}`);
   }
 
   // ==================== RENDERING ====================
